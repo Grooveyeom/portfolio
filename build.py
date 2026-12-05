@@ -91,6 +91,13 @@ SOURCE = """<div class="card">
     </div>
   </div>"""
 
+STYLE = """<div class="card">
+    <h3>Where my style sits among renewal reps</h3><p class="sub">2026 to 5 Dec · bubble size = incremental ACV · peers anonymised</p>
+    <svg viewBox="0 0 480 252" width="100%" role="img" aria-label="Renewal win rate by value against growth on won renewals, me and three anonymised peers. Me: 79% win, +23% growth. Peer A 91%, +15%. Peer B 84%, +19%. Peer C 81%, +23%." style="font-family:inherit"><line x1="48" x2="460" y1="198" y2="198" stroke="#ecece7"/><text x="42" y="202" font-size="11" fill="var(--muted)" text-anchor="end">+12%</text><line x1="48" x2="460" y1="151" y2="151" stroke="#ecece7"/><text x="42" y="155" font-size="11" fill="var(--muted)" text-anchor="end">+16%</text><line x1="48" x2="460" y1="103" y2="103" stroke="#ecece7"/><text x="42" y="107" font-size="11" fill="var(--muted)" text-anchor="end">+20%</text><line x1="48" x2="460" y1="56" y2="56" stroke="#ecece7"/><text x="42" y="60" font-size="11" fill="var(--muted)" text-anchor="end">+24%</text><text x="68" y="226" font-size="11" fill="var(--muted)" text-anchor="middle">75%</text><text x="166" y="226" font-size="11" fill="var(--muted)" text-anchor="middle">80%</text><text x="264" y="226" font-size="11" fill="var(--muted)" text-anchor="middle">85%</text><text x="362" y="226" font-size="11" fill="var(--muted)" text-anchor="middle">90%</text><text x="460" y="226" font-size="11" fill="var(--muted)" text-anchor="middle">95%</text><line x1="48" x2="460" y1="214" y2="214" stroke="var(--muted)"/><text x="254" y="246" font-size="11" fill="var(--muted)" text-anchor="middle">Renewals won, by value</text><text transform="translate(7 115) rotate(-90)" font-size="11" fill="var(--muted)" text-anchor="middle">Growth on won renewals</text><circle cx="146" cy="68" r="18" fill="var(--accent)" fill-opacity="1" stroke="#fff" stroke-width="2"/><text x="146" y="100" font-size="12" fill="var(--ink)" font-weight="600" text-anchor="middle">Me · 79% / +23%</text><circle cx="185" cy="68" r="9" fill="#c9ced6" fill-opacity="0.75" stroke="#fff" stroke-width="2"/><text x="200" y="72" font-size="12" fill="var(--ink)">Peer C · 81% / +23%</text><circle cx="244" cy="115" r="26" fill="#c9ced6" fill-opacity="0.75" stroke="#fff" stroke-width="2"/><text x="276" y="119" font-size="12" fill="var(--ink)">Peer B · 84% / +19%</text><circle cx="382" cy="162" r="15" fill="#c9ced6" fill-opacity="0.75" stroke="#fff" stroke-width="2"/><text x="361" y="166" font-size="12" fill="var(--ink)" text-anchor="end">Peer A · 91% / +15%</text></svg>
+    <p class="t">I win fewer renewals by value than two of three peers, and grow the ones I win by more. This is the Challenger profile: teach with the customer's own usage, tailor the scope, take control of price. The cost is visible: above a 20% increase on accounts already near list, I lost 9 of 29.</p>
+    <p class="note">My own reading of CRM data against the Challenger Sale framework, not a formal assessment.</p>
+  </div>"""
+
 ESIGN = """<div class="card">
     <h3>E-signature cross-sell</h3><p class="sub">My 12 largest expansions, 2026</p>
     <div class="dots" role="img" aria-label="8 of 12 largest expansions included e-signature">""" + '<i class="on"></i>' * 8 + "<i></i>" * 4 + """</div>
@@ -267,7 +274,7 @@ def am(root, other):
     out += sh("objection", "2 · Objections", "When price is challenged, I change the scope, not the price")
     out += OBJECTION + "\n</section>\n"
     out += sh("grow", "3 · Growth", "US$373K added across 342 deals in 2026")
-    out += f'<div class="g g-21">{SOURCE}{ESIGN}</div>\n</section>\n'
+    out += f'<div class="g g-21">{SOURCE}{ESIGN}</div>\n<div style="margin-top:var(--gap)">{STYLE}</div>\n</section>\n'
     out += sh("returns", "4 · Results", "Above quota four years running; 97% in Q3 at Nitro")
     out += f'<div class="g g-11">{QUOTA}{RAMP}</div>\n</section>\n'
     out += sh("deals", "5 · Deals", "Four deals: what I did and the result")
