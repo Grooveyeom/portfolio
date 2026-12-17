@@ -78,16 +78,14 @@ RAMP = """<div class="card">
     </div>"""
 
 SOURCE = """<div class="card">
-    <h3>Where 2026 revenue came from</h3><p class="sub">Incremental ACV · 342 closed deals · Jan–Oct 2026</p>
-    <div class="split" role="img" aria-label="Renewal growth US$205K from 183 deals; expansion US$139K from 138 deals; new customers US$28K from 12 accounts">
-      <div style="flex:205;background:#9fb3e6"></div>
-      <div style="flex:139;background:var(--accent)"></div>
-      <div style="flex:28;background:#1b2f6b"></div>
+    <h3>Closed transactions</h3><p class="sub">Nitro, 1 Jan to 5 Dec 2026</p>
+    <div class="split" role="img" aria-label="206 closed renewals and 171 closed new orders and add-ons">
+      <div style="flex:206;background:#9fb3e6"></div>
+      <div style="flex:171;background:var(--accent)"></div>
     </div>
     <div class="mix">
-      <div><p><i style="background:#9fb3e6"></i>Renewal growth</p><b>US$205K</b><span>183 deals</span></div>
-      <div><p><i style="background:var(--accent)"></i>Expansion</p><b>US$139K</b><span>138 deals · seats, upgrades, cross-sell</span></div>
-      <div><p><i style="background:#1b2f6b"></i>New customers</p><b>US$28K</b><span>12 accounts</span></div>
+      <div><p><i style="background:#9fb3e6"></i>Renewals</p><b>206</b></div>
+      <div><p><i style="background:var(--accent)"></i>New orders and add-ons</p><b>171</b></div>
     </div>
   </div>"""
 
@@ -109,10 +107,10 @@ DEALS = [
   [("Challenge", "SSO test running up to the renewal date; every original contact had left"),
    ("What I did", "Briefed the reseller six weeks before a licensing change; rebuilt the contact map"),
    ("Result", "Order roughly doubled, with SSO")]),
- ("Aerospace group", "New account · Adobe replaced · 95 seats",
+ ("Aerospace group", "Adobe replacement · 165 seats across two subsidiaries",
   [("Challenge", "Group-wide scope across subsidiaries and a reseller"),
-   ("What I did", "Quoted one company first, with a dated plan for quote, PO and licences"),
-   ("Result", "PO on the planned day; other subsidiaries following the same plan")]),
+   ("What I did", "Agreed quote, purchase order and licence dates with the reseller and reused the plan for a second subsidiary"),
+   ("Result", "The first order arrived on schedule. Closed 165 replacement seats across two subsidiaries and renewed a third.")]),
  ("Risk-services firm", "New account · DocuSign replaced · 3-year",
   [("Challenge", "Evaluating DocuSign; needed a CRM integration"),
    ("What I did", "Reissued a lapsed trial within an hour and agreed a decision date"),
@@ -123,10 +121,10 @@ DEALS = [
    ("Result", "Closed in 39 days; first e-signature Enterprise purchase")]),
 ]
 
-def deals(order):
+def deals(order, deal_data=DEALS):
     out = []
     for i in order:
-        n, tag, rows = DEALS[i]
+        n, tag, rows = deal_data[i]
         dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
         out.append(f'<div class="deal"><div class="hd"><b>{n}</b><span>{tag}</span></div><dl>{dl}</dl></div>')
     return '<div class="g g-11">' + "".join(out) + "</div>"
@@ -144,12 +142,12 @@ FULL_CASE = """<div class="case">
 
 TV_CASE = """<div class="case" style="margin-top:var(--gap)">
     <h3>TeamViewer · enterprise manufacturer · augmented reality</h3>
-    <p class="sub">€189K opportunity I sourced · largest deal in TeamViewer APAC history</p>
+    <p class="sub">€189K enterprise opportunity I originated and developed</p>
     <div class="steps">
       <div><b>Source</b>Presented at SAP Sapphire Seoul; sourced and qualified the account.</div>
       <div><b>Discovery</b>Ran discovery; presented the business case to the CFO.</div>
       <div><b>Validate</b>Ran validation, then handed the technical evaluation to specialists.</div>
-      <div><b>Close</b>Supported the commercial owner to PO: first APAC win for the product.</div>
+      <div><b>Close</b>Supported the commercial owner through to purchase order.</div>
     </div>
     <p class="note">I led the early stages; a specialist team ran the late stages.</p>
   </div>"""
@@ -203,7 +201,7 @@ OBJECTION = """<div class="case">
 NEWBIZ = '<div class="proc">' + "".join([
   proc_step(1, "Research before outreach",
     "I map each account first: who buys, what they run today, and a reason to talk now.",
-    "Atlassian outbound campaign",
+    "Atlassian · Jira Service Management and Rovo (AI)",
     '<div class="big" style="margin-top:0"><b>170 → 10</b><span>accounts researched → qualified opportunities. #2 in APJ.</span></div>'),
   proc_step(2, "Find the real need",
     "Discovery comes before the demo, so the demo answers their problem, not a feature list.",
@@ -215,8 +213,8 @@ NEWBIZ = '<div class="proc">' + "".join([
     '<div class="big" style="margin-top:0"><b>7 days</b><span>from opportunity to a 3-year Enterprise contract. Lapsed trial reissued within an hour.</span></div>'),
   proc_step(4, "A dated plan to the PO",
     "Quote, reseller, purchase order and licences each get a date in a written plan.",
-    "Aerospace group, Adobe replaced, 95 seats (Nitro)",
-    '<p class="rule">PO arrived on the planned day. Other subsidiaries are working from the same plan.</p>'),
+    "Australian aerospace group (Nitro)",
+    '<p class="rule">The first purchase order arrived on the planned day. I reused the plan to close the second subsidiary.</p>'),
   proc_step(5, "Land, then expand",
     "The first deal is the start, not the finish.",
     "Kiosk maker, Korea (TeamViewer)",
@@ -224,31 +222,68 @@ NEWBIZ = '<div class="proc">' + "".join([
 ]) + "</div>"
 
 NEWBIZ_RESULTS = """<div class="g g-11" style="margin-top:var(--gap)">
-    <div class="card"><h3>Net-new quota, TeamViewer</h3><div class="big"><b>4 yrs</b><span>above 100%, Account Executive to Sales Lead</span></div><p class="t">Own deals up to €25K. Top five in APAC in year one.</p></div>
-    <div class="card"><h3>New customers, Nitro</h3><div class="big"><b>12</b><span>new accounts in 2026</span></div><p class="t">In an installed-base role. Includes the Adobe and DocuSign replacements.</p></div>
+    <div class="card"><h3>Net-new quota, TeamViewer</h3><div class="big"><b>110%+</b><span>of personal net-new ARR quota in each of four years</span></div><p class="t">Personally closed deals up to €25K. As Sales Lead, achieved 110% of a €300K quota for Korea.</p></div>
+    <div class="card"><h3>New business within a group</h3><div class="big"><b>US$22.9K</b><span>combined ACV from two new Australian customers</span></div><p class="t">Found the opportunity through an existing parent account and reused the procurement plan across both subsidiaries.</p></div>
+  </div>"""
+
+AE_DEALS = [
+    ("Retail group, New Zealand", "Expansion · US$43K total ACV",
+     [("Challenge", "Existing contacts had left; customer needed single sign-on"),
+      ("What I did", "Briefed the reseller six weeks before a licensing change, re-engaged the security architect and ran an SSO evaluation"),
+      ("Result", "150 to 265 seats with SSO; US$22.4K incremental ACV")]),
+    ("Australian aerospace group", "New customers · US$22.9K combined ACV",
+     [("Challenge", "A parent-account check-in uncovered an Adobe replacement opportunity across subsidiaries"),
+      ("What I did", "Agreed dated quote, purchase-order and licence plans with the buyer and reseller; reused the plan for the second company"),
+      ("Result", "95 seats (US$13.2K ACV) and 70 seats (US$9.6K ACV) at two subsidiaries; first order arrived on schedule")]),
+    ("Risk-services firm", "Competitive e-signature win · three-year agreement",
+     [("Challenge", "Customer was evaluating DocuSign and needed a CRM integration"),
+      ("What I did", "Reissued a lapsed trial, agreed a decision date and supported testing of the customer’s own CRM integration"),
+      ("Result", "Three-year Enterprise agreement, seven days after the opportunity opened")]),
+    ("Wealth manager", "Account expansion · 41% higher order value",
+     [("Challenge", "CFO rejected a 31% price increase"),
+      ("What I did", "Sized a pooled enterprise e-signature plan from the customer’s usage and rebuilt the offer"),
+      ("Result", "Closed in about 39 days; first enterprise e-signature purchase")]),
+]
+
+SERVICE_AUTOMATION = """<div class="g g-111">
+    <div class="card"><h3>Service management and AI</h3><div class="big"><b>10</b><span>qualified opportunities at Atlassian</span></div><p class="t">Ranked #2 in APJ in a Jira Service Management and Rovo campaign, following targeted account research and outreach.</p></div>
+    <div class="card"><h3>API and CRM workflows</h3><div class="big"><b>2</b><span>paid PDF Services API starter purchases</span></div><p class="t">Qualified document-processing use cases, partnered with a Sales Engineer on a two-week trial and supported the testing of a customer-built CRM integration in a separate e-signature deal.</p></div>
+    <div class="card"><h3>AI-assisted territory planning</h3><p class="t">Built Claude Code workflows using Salesforce and Confluence to prioritise accounts, prepare customer meetings and capture deal lessons. I check the account record before acting on a recommendation.</p></div>
+  </div>"""
+
+AE_GROWTH = """<div class="card" style="margin-top:var(--gap)">
+    <h3>Growth across existing and new accounts</h3><p class="sub">Nitro incremental ACV, 1 Jan to 5 Dec 2026</p>
+    <div class="split" role="img" aria-label="US$242K incremental ACV from renewals; US$190K from new and add-on orders between renewals">
+      <div style="flex:242;background:#9fb3e6"></div>
+      <div style="flex:190;background:var(--accent)"></div>
+    </div>
+    <div class="mix">
+      <div><p><i style="background:#9fb3e6"></i>Renewal growth</p><b>US$242K</b><span>206 renewals</span></div>
+      <div><p><i style="background:var(--accent)"></i>New and add-on orders</p><b>US$190K</b><span>Between renewal cycles</span></div>
+    </div>
   </div>"""
 
 PEOPLE = """<div class="g g-111">
     <div class="card"><h3>Partners and other teams</h3><div class="mini"><div><b>Resellers and distributors</b>Briefed before the customer; PO chased with the partner</div><div><b>Solutions engineers</b>Trials, SSO and integration scoping, with a decision date</div></div></div>
     <div class="card"><h3>Peers and leadership</h3><div class="mini"><div><b>Led a team of five</b>1:1s, pipeline and performance reviews, hiring panels</div><div><b>Mentored 15 colleagues</b>on deal execution</div></div></div>
-    <div class="card"><h3>Operating rhythm</h3><div class="mini"><div><b>Weekly</b>Tier review, forecast with my director, one status email per distributor</div><div><b>Own tools</b>10+ scheduled AI agents on Claude, Salesforce and Slack</div></div></div>
+    <div class="card"><h3>Operating rhythm</h3><div class="mini"><div><b>Weekly</b>Tier review, forecast with my director, one status email per distributor</div><div><b>Own tools</b>Built Claude Code and Salesforce workflows for account prioritisation, outreach drafts and meeting briefs</div></div></div>
   </div>"""
 
 CAREER = """<div class="tl">
-    <div class="r"><span class="y">2026–now</span><div class="w"><b>Nitro · Customer Account Executive, APAC</b><span>~480 accounts across ANZ and Southeast Asia, direct and through partners</span></div><span class="k">97% Q3</span></div>
+    <div class="r"><span class="y">2026–now</span><div class="w"><b>Nitro · Customer Account Executive, APAC</b><span>Approximately 500 APAC accounts, including ANZ, direct and through partners</span></div><span class="k">US$432K</span></div>
     <div class="r"><span class="y">2025</span><div class="w"><b>Atlassian · Enterprise Development Rep, APAC</b><span>10 qualified opportunities from about 170 accounts</span></div><span class="k">#2 APJ</span></div>
     <div class="r"><span class="y">2020–24</span><div class="w"><b>TeamViewer · Account Executive → Senior Account Executive → Sales Lead (Player-Coach, APAC)</b><span>Personal net-new ARR quota above 100% every year; promoted twice; led five</span></div><span class="k">100%+</span></div>
     <div class="r"><span class="y">2018–20</span><div class="w"><b>Posway · Business Development Manager, Sydney</b><span>Cold calling, outbound and channel sales to SMB retail</span></div><span class="k"></span></div>
   </div>"""
 
-def foot(root, other_href, other_label):
+def foot(root, other_href, other_label, additional_language="Bilingual: English and Korean (native)"):
     return f"""</main>
 <footer class="wrap">
   <div class="contact">
-    <div><h2>Open to Commercial AE and Account Manager roles</h2><p>Australia · References available on request</p><p class="lang">Bilingual: English and Korean (native)</p></div>
+    <div><h2>Open to Commercial AE and Account Manager roles</h2><p>Australia · References available on request</p><p class="lang">{additional_language}</p></div>
     <div class="actions"><a class="btn" href="mailto:mickey.yeom@gmail.com?subject=Role%20conversation">mickey.yeom@gmail.com</a><a class="btn ghost" href="https://www.linkedin.com/in/jhyeom" rel="noopener">LinkedIn</a></div>
   </div>
-  <p class="fine">Figures are from my own CRM and quota records, in US dollars unless stated and rounded. They describe results and do not prove cause. Customers are not named. <span class="switch"><a href="{other_href}">{other_label}</a></span></p>
+  <p class="fine">Figures are rounded. Nitro figures run from 1 January to 5 December 2026. Customer names are omitted. <span class="switch"><a href="{other_href}">{other_label}</a></span></p>
 </footer>
 </body>
 </html>
@@ -260,22 +295,22 @@ def am(root, other):
     out = HEAD.format(title="Account Manager", desc="Jeonghun Yeom, B2B software account manager in Melbourne. How I run renewals and handle price objections, with the numbers.", root=root)
     out += top("Account Manager", other, "AE version")
     out += hero("I sell on value, not discount.",
-        "Account Manager at Nitro: about 480 software accounts across ANZ and Southeast Asia, sold direct and through partners. 7+ years in B2B sales at TeamViewer, Atlassian and Nitro.",
-        [("US$344K", "added from existing customers", "Renewals and expansion, Jan–Oct 2026"),
+        "Customer Account Executive at Nitro: about 500 software accounts across APAC, including ANZ, sold direct and through partners. 7+ years in B2B sales at TeamViewer, Atlassian and Nitro.",
+        [("206", "renewals closed", "Nitro, 1 Jan to 5 Dec 2026"),
          ("8 of 12", "largest expansions included e‑signature cross-sell", "Nitro, 2026"),
-         ("97%", "of expansion quota, Q3 2026", "Nitro, after 106% in the ramp quarter"),
+         ("US$432K", "incremental ACV added", "Nitro, 1 Jan to 5 Dec 2026"),
          ("100%+", "of personal quota, four years running", "TeamViewer, net-new ARR")],
         [("process", "Renewals", "My five-step process"), ("objection", "Objections", "Scope, not price"),
-         ("grow", "Growth", "Where US$373K came from"), ("returns", "Results", "Quota and ramp"),
+         ("grow", "Growth", "Renewals and new orders"), ("returns", "Results", "Quota and ramp"),
          ("deals", "Deals", "Four customer deals")])
     out += sh("process", "1 · Renewals", "How I run a renewal, step by step",
         "The rules I follow on each renewal, and the data behind them.")
     out += PROCESS + "\n</section>\n"
     out += sh("objection", "2 · Objections", "When price is challenged, I change the scope, not the price")
     out += OBJECTION + "\n</section>\n"
-    out += sh("grow", "3 · Growth", "US$373K added across 342 deals in 2026")
+    out += sh("grow", "3 · Growth", "Renewals, new orders and add-ons")
     out += f'<div class="g g-21">{SOURCE}{ESIGN}</div>\n<div style="margin-top:var(--gap)">{STYLE}</div>\n</section>\n'
-    out += sh("returns", "4 · Results", "Above quota four years running; 97% in Q3 at Nitro")
+    out += sh("returns", "4 · Results", "Quota attainment and ramp at Nitro")
     out += f'<div class="g g-11">{QUOTA}{RAMP}</div>\n</section>\n'
     out += sh("deals", "5 · Deals", "Four deals: what I did and the result")
     out += deals([3, 0, 1, 2]) + "\n</section>\n"
@@ -286,27 +321,30 @@ def am(root, other):
 # ---------- AE page ----------
 
 def ae(root, other):
-    out = HEAD.format(title="Account Executive", desc="Jeonghun Yeom, B2B software Account Executive in Melbourne. How I win new accounts, step by step, with the numbers.", root=root)
+    quota = QUOTA.replace("above 100% every year", "110% or more each year").replace("100%+ every year", "110%+ every year")
+    career = CAREER.replace("10 qualified opportunities from about 170 accounts", "10 qualified opportunities in a Jira Service Management and Rovo campaign").replace("Personal net-new ARR quota above 100% every year; promoted twice; led five", "Adelaide-based; personal net-new ARR quota for Korea, 110% or more each year; promoted twice; led five").replace('class="k">100%+', 'class="k">110%+')
+    out = HEAD.format(title="Account Executive", desc="Jeonghun Yeom, B2B software Account Executive in Melbourne. New customer acquisition, account growth and technical evaluations across B2B software.", root=root)
     out += top("Account Executive", other, "AM version")
-    out += hero("I win new accounts with research and a dated plan.",
-        "Four years above net-new ARR quota at TeamViewer. Adobe and DocuSign replacements at Nitro. 7+ years in B2B sales.",
-        [("100%+", "of net-new ARR quota, four years running", "TeamViewer, 2020–2024"),
-         ("€189K", "enterprise opportunity I sourced", "TeamViewer, new product line"),
-         ("2", "competitive replacements: Adobe, DocuSign", "Nitro, 2026, both new accounts"),
-         ("97%", "of expansion quota, Q3 2026", "Nitro, after 106% in the ramp quarter")],
-        [("process", "New business", "My five-step process"), ("case", "Cases", "Two sales, step by step"),
-         ("deals", "Deals", "Four customer deals"), ("territory", "Results", "Quota and ramp")])
-    out += sh("process", "1 · New business", "How I win a new account, step by step",
+    out += hero("I win new customers and grow existing accounts through consultative selling.",
+        "7+ years in B2B software sales. Four years carrying a personal net-new ARR quota for the Korean market at TeamViewer. I now own commercial account growth across APAC, including ANZ, at Nitro.",
+        [("110%+", "of personal net-new ARR quota each year", "TeamViewer, 2020–2024"),
+         ("€25K", "largest deal personally closed", "TeamViewer"),
+         ("US$22.9K", "combined ACV from two new Australian customers", "Nitro, 165 Adobe replacement seats"),
+         ("US$432K", "incremental ACV across new and existing customers", "Nitro, 1 Jan to 5 Dec 2026")],
+        [("deals", "Deals", "Recent customer wins"), ("technology", "Service and AI", "Technical selling"),
+         ("process", "New business", "My five-step process"), ("territory", "Results", "Quota and growth")])
+    out += sh("deals", "1 · Customer wins", "Recent new customer and expansion deals")
+    out += deals([1, 2, 0, 3], AE_DEALS) + "\n</section>\n"
+    out += sh("technology", "2 · Service and AI", "How I sell and use service technology") + SERVICE_AUTOMATION + "\n</section>\n"
+    out += sh("process", "3 · New business", "How I win a new account, step by step",
         "Each step with a deal where it made the difference.")
     out += NEWBIZ + "\n</section>\n"
-    out += sh("case", "2 · Cases", "One sale end to end, one enterprise deal sourced") + FULL_CASE + TV_CASE + "\n</section>\n"
-    out += sh("deals", "3 · Deals", "Four deals: what I did and the result")
-    out += deals([1, 2, 0, 3]) + "\n</section>\n"
-    out += sh("territory", "4 · Results", "Above quota four years running; 97% in Q3 at Nitro")
-    out += f'<div class="g g-11">{QUOTA}{RAMP}</div>\n' + NEWBIZ_RESULTS + "\n</section>\n"
+    out += sh("case", "4 · Cases", "One sale end to end, one enterprise deal sourced") + FULL_CASE + TV_CASE + "\n</section>\n"
+    out += sh("territory", "5 · Results", "Quota attainment and account growth")
+    out += f'<div class="g g-11">{quota}{RAMP}</div>\n' + NEWBIZ_RESULTS + AE_GROWTH + "\n</section>\n"
     out += sh("people", "Working style", "How I work with people") + PEOPLE + "\n</section>\n"
-    out += sh("career", "Experience", "Selected experience", "Full history on my CV and LinkedIn.") + CAREER + "\n</section>\n"
-    return out + foot(root, other, "View the AM version")
+    out += sh("career", "Experience", "Selected experience", "Full history on my CV and LinkedIn.") + career + "\n</section>\n"
+    return out + foot(root, other, "View the AM version", "Additional language: Korean")
 
 def write(path, html):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
